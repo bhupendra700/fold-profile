@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bhupendra Yadav — Software Engineer</title>
+  <meta name="description" content="Bhupendra Yadav, a software engineer in Mumbai. Explore web projects built with React, Node.js and MongoDB.">
+  <meta name="theme-color" content="#efeee9">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23ff5025'/%3E%3Cpath fill='%23191919' d='M10 8h12a6 6 0 013 11 6.8 6.8 0 01-2 13H10zm7 5v4h4a2 2 0 000-4zm0 9v5h4a2.5 2.5 0 000-5z'/%3E%3C/svg%3E">
+  <script>
+    try {
+      const saved = localStorage.getItem('by-theme');
+      if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch {}
+  </script>
+  <style>/* STYLE */</style>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="share-icon" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5m-1 4h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h3"/></symbol>
+  </svg>
+  <main>
+    <article class="card" aria-labelledby="name">
+      <div class="identity">
+        <header>
+          <svg class="mark" viewBox="0 0 58 30" aria-label="BY" role="img">
+            <path fill="currentColor" fill-rule="evenodd" d="M1 1h15c9 0 12 10 5 13 9 3 6 15-4 15H1zm8 6v5h6a2.5 2.5 0 0 0 0-5zm0 11v5h7a2.5 2.5 0 0 0 0-5zM22.5 1H32l6.1 10.7L44.1 1H53L42 18v11h-8V18z"/>
+            <circle cx="53" cy="25.3" r="4.1" fill="var(--accent)"/>
+          </svg>
+          <button id="theme" type="button" role="switch" aria-label="Dark mode" aria-checked="false">
+            <svg class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+            <svg class="moon" aria-hidden="true"><path d="M20.5 14a9 9 0 0 1-10.7-11 9.2 9.2 0 1 0 10.7 11Z"/></svg>
+          </button>
+        </header>
+        <section class="intro" aria-label="Profile">
+          <p class="role mono">Software Engineer</p>
+          <h1 id="name">Bhupendra<br>Yadav<span>.</span></h1>
+          <ul class="skills" aria-label="Technical skills">
+            <li><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="12" rx="11" ry="4.3"/><ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(-60 12 12)"/></g><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>React</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 1 9.5 5.5v11L12 23l-3.4-2m-2.7-1.6-3.4-2V6.5L12 1M6 19.4c2.5 1.2 3.5.2 3.5-1.1V8m8.4 2.3c0-3.2-6-3-6-.3s6.1.9 6.1 4-6.4 3-6.4-.2" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>Node.js</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C11.4 4.1 6.2 6.2 6.2 12c0 4.7 2.3 7.5 5.2 9.3l-.2 2h1.6l-.2-2C15.4 19.5 18 16.6 18 12 18 6.7 13.3 4 12 .5Z"/><path d="m12 7 .5 14h-1Z" fill="var(--paper)"/></svg>MongoDB</li>
+          </ul>
+        </section>
+        <nav aria-label="Work">
+          <button class="primary" id="projects" aria-haspopup="dialog">View projects<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          <a class="github" href="https://github.com/bhupendra700" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.2c-3.25.7-3.93-1.39-3.93-1.39-.52-1.36-1.3-1.71-1.3-1.71-1.06-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.79 2.72 1.27 3.39.97.1-.75.4-1.27.74-1.56-2.59-.3-5.32-1.3-5.32-5.75 0-1.27.46-2.31 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.32 3.2 1.19a11.27 11.27 0 0 1 5.83 0c2.22-1.51 3.2-1.19 3.2-1.19.64 1.6.24 2.78.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.46-2.74 5.45-5.35 5.74.43.36.8 1.07.8 2.16v3.3c0 .31.21.67.8.55A11.6 11.6 0 0 0 12 .7Z"/></svg>
+            GitHub<svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+          </a>
+        </nav>
+      </div>
+      <figure class="studio">
+        <div class="shadow"></div>
+        <img class="poster" src="POSTER" alt="A polished, ribbed metal trefoil knot">
+        <canvas id="knot" tabindex="0" role="img" aria-label="Three-dimensional trefoil. Drag or use the arrow keys to rotate. Press Home to reset."></canvas>
+        <figcaption class="mono"><span>Fig. 01 &nbsp;/&nbsp; Trefoil</span><span class="cross" aria-hidden="true"></span></figcaption>
+        <div class="motion" hidden>
+          <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-4-4 4 4-4 4M7 8l-4 4 4 4"/></svg>Drag to rotate</span>
+          <button id="pause" aria-label="Pause rotation" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="stop" d="M6.5 5h4v14h-4zm7 0h4v14h-4z"/><path class="play" d="M7 4v16l13-8Z"/></svg></button>
+        </div>
+      </figure>
+    </article>
+    <footer>
+      <div class="place">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>
+        Mumbai, India <span>·</span> <time id="clock"></time>
+      </div>
+      <button id="share-button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#share-icon"/></svg>Share profile</button>
+    </footer>
+  </main>
+  <dialog id="work" aria-labelledby="work-title">
+    <button class="close" aria-label="Close projects"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <p class="role mono">On GitHub</p>
+    <h2 id="work-title">Selected projects<span>.</span></h2>
+    <a href="https://github.com/bhupendra700/Pixora" target="_blank" rel="noopener noreferrer">
+      <strong>Pixora</strong><p>Search photos and videos, save collections and generate images from text.</p>
+      <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+    </a>
+    <a href="https://github.com/bhupendra700/TaskForge" target="_blank" rel="noopener noreferrer">
+      <strong>TaskForge</strong><p>Organize personal tasks with real-time updates across devices.</p>
+      <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+    </a>
+    <a href="https://github.com/bhupendra700/Sweet-Glucose-Tracker" target="_blank" rel="noopener noreferrer">
+      <strong>Sweet Glucose Tracker</strong><p>Log blood glucose readings in a React app backed by Express and PostgreSQL.</p>
+      <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+    </a>
+  </dialog>
+  <dialog id="share" aria-labelledby="share-title">
+    <button class="close" aria-label="Close sharing"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="share-title">Share profile<span>.</span></h2>
+    <p id="share-help">Scan the code or copy the link.</p>
+    <canvas id="qr" aria-label="QR code for the profile"></canvas>
+    <input id="address" readonly aria-label="Profile link">
+    <button class="primary" id="copy">Copy link</button>
+    <span class="status" role="status"></span>
+  </dialog>
+  <script>/* APPLICATION */</script>
+  <!-- THIRD_PARTY_LICENSES -->
+</body>
+</html>
