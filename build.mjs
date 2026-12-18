@@ -1,5 +1,5 @@
 import { build } from 'esbuild';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
@@ -26,4 +26,5 @@ const html = file('src/index.html')
   .replace('THIRD_PARTY_LICENSES', () => notices.replaceAll('--', '- -'));
 mkdirSync('dist', { recursive: true });
 writeFileSync('dist/index.html', html);
+copyFileSync('src/_headers', 'dist/_headers');
 console.log('Built dist/index.html (' + Math.round(Buffer.byteLength(html) / 1024) + ' KiB)');
