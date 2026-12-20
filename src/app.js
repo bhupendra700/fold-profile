@@ -1,5 +1,6 @@
 import QRCode from 'qrcode';
 import { startStudio } from './studio.js';
+import { setupWalkthrough } from './walkthrough.js';
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
@@ -52,12 +53,13 @@ const published = 'https://bhupendra-yadav.netlify.app/';
 const url = location.protocol === 'https:' && !['localhost', '127.0.0.1'].includes(location.hostname)
   ? location.origin + location.pathname : published;
 const status = document.querySelector('.status');
-$('address').value = url;
 $('share-button').addEventListener('click', async () => {
+  const link = url + currentStep();
+  $('address').value = link;
   status.textContent = '';
   $('share').showModal();
   try {
-    await QRCode.toCanvas($('qr'), url, { margin: 3, scale: 9, color: { dark: '#171716' } });
+    await QRCode.toCanvas($('qr'), link, { margin: 3, scale: 9, color: { dark: '#171716' } });
     $('qr').removeAttribute('style');
   } catch {
     $('qr').hidden = true;
@@ -67,7 +69,7 @@ $('share-button').addEventListener('click', async () => {
 $('address').addEventListener('click', e => e.target.select());
 $('copy').addEventListener('click', async () => {
   try {
-    await navigator.clipboard.writeText(url);
+    await navigator.clipboard.writeText($('address').value);
     status.textContent = 'Link copied';
   } catch {
     $('address').focus();
@@ -76,9 +78,11 @@ $('copy').addEventListener('click', async () => {
   }
 });
 
+let studio;
 try {
-  startStudio($('knot'), $('pause'), document.querySelector('.poster'));
+  studio = startStudio($('knot'), $('pause'), document.querySelector('.poster'));
 } catch {
   // Keep the still render, navigation and sharing available without WebGL.
   $('knot').hidden = true;
 }
+const currentStep = setupWalkthrough(studio);

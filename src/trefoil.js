@@ -25,7 +25,7 @@ export function metalKnot() {
   ];
   const frames = path.computeFrenetFrames(ribs, true);
   const centers = path.getSpacedPoints(ribs);
-  const positions = [], normals = [], shading = [], indices = [];
+  const positions = [], normals = [], shading = [], indices = [], progress = [];
   const axis = new Vector3(), normal = new Vector3(), point = new Vector3();
   const tangent = new Vector3(), n = new Vector3(), b = new Vector3(), center = new Vector3();
   const rings = ribs * profile.length;
@@ -49,9 +49,11 @@ export function metalKnot() {
     return row;
   });
 
-  for (let ring = 0; ring < rings; ring++) {
-    const i = Math.floor(ring / profile.length);
-    const [u, radius, tilt, brightness] = profile[ring % profile.length];
+  // Duplicate the seam so the shader interpolates up to 1 on the last loop.
+  for (let ring = 0; ring <= rings; ring++) {
+    const i = Math.min(ribs - 1, Math.floor(ring / profile.length));
+    const [offset, radius, tilt, brightness] = profile[ring % profile.length];
+    const u = ring === rings ? 1 : offset;
     path.getPointAt((i + u) / ribs, center);
     n.lerpVectors(frames.normals[i], frames.normals[i+1], u).normalize();
     b.lerpVectors(frames.binormals[i], frames.binormals[i+1], u).normalize();
@@ -63,9 +65,11 @@ export function metalKnot() {
       point.copy(center).addScaledVector(axis, radius);
       normal.copy(axis).multiplyScalar(Math.sqrt(1 - tilt * tilt)).addScaledVector(tangent, tilt);
       positions.push(point.x, point.y, point.z);
+      progress.push((i + u) / ribs);
       normals.push(normal.x, normal.y, normal.z);
       shading.push(brightness * ((1-u) * occlusion[i][j] + u * occlusion[i+1][j]));
-      const next = (ring + 1) % rings, col = (j + 1) % sides;
+      if (ring === rings) continue;
+      const next = ring + 1, col = (j + 1) % sides;
       const a = ring * sides + j, c = next * sides + col;
       indices.push(a, ring * sides + col, c, a, c, next * sides + j);
     }
@@ -74,6 +78,7 @@ export function metalKnot() {
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
   geometry.setAttribute('normal', new Float32BufferAttribute(normals, 3));
   geometry.setAttribute('shade', new Float32BufferAttribute(shading, 1));
+  geometry.setAttribute('arc', new Float32BufferAttribute(progress, 1));
   geometry.setIndex(indices);
   return geometry;
 }
@@ -82,16 +87,22 @@ export function metalKnot() {
 // narrow edge lights, black flags and warm bounce from the orange floor.
 export function brushedSteel() {
   return new ShaderMaterial({
+    uniforms: { selected: { value: -1 } },
     vertexShader: `
       attribute float shade;
+      attribute float arc;
+      varying float vArc;
       varying float vShade;
       varying vec3 vNormal;
       void main() {
         vShade = shade;
+        vArc = arc;
         vNormal = normalMatrix * normal;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
       }`,
     fragmentShader: `
+      uniform float selected;
+      varying float vArc;
       varying float vShade;
       varying vec3 vNormal;
       float band(float v, float mid, float width, float feather) {
@@ -116,6 +127,16 @@ export function brushedSteel() {
         metal += vec3(.23,.063,.004)*smoothstep(.68,1.,-r.z);
         metal *= vShade * (.85 + .15*n.y);
         metal += vec3(.035,.028,.025);
+        // Each third of the path describes one loop. Keep the active loop
+        // polished and darken the rest, so the contrast survives color blindness.
+        if (selected >= 0.) {
+          float part = vArc * 3.;
+          if (floor(part) != selected) {
+            metal = vec3(.05,.055,.062) + .19 * metal;
+          } else {
+            metal = mix(metal, vec3(1.,.97,.88), .1 * vShade);
+          }
+        }
         float grain = fract(52.982 * fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));
         gl_FragColor = vec4(metal + (grain - .5)*.042, 1.);
       }`

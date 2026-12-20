@@ -27,6 +27,9 @@
     <article class="card" aria-labelledby="name">
       <div class="identity">
         <header>
+          <button id="profile-back" class="example-only" aria-label="Back to profile">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7"/></svg>Bhupendra Yadav
+          </button>
           <svg class="mark" viewBox="0 0 58 30" aria-label="BY" role="img">
             <path fill="currentColor" fill-rule="evenodd" d="M1 1h15c9 0 12 10 5 13 9 3 6 15-4 15H1zm8 6v5h6a2.5 2.5 0 0 0 0-5zm0 11v5h7a2.5 2.5 0 0 0 0-5zM22.5 1H32l6.1 10.7L44.1 1H53L42 18v11h-8V18z"/>
             <circle cx="53" cy="25.3" r="4.1" fill="var(--accent)"/>
@@ -37,19 +40,47 @@
           </button>
         </header>
         <section class="intro" aria-label="Profile">
-          <p class="role mono">Software Engineer</p>
-          <h1 id="name">Bhupendra<br>Yadav<span>.</span></h1>
+          <div class="bio">
+            <p class="role mono">Software Engineer</p>
+            <h1 id="name">Bhupendra<br>Yadav<span>.</span></h1>
+          </div>
           <ul class="skills" aria-label="Technical skills">
-            <li><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="12" rx="11" ry="4.3"/><ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(-60 12 12)"/></g><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>React</li>
-            <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 1 9.5 5.5v11L12 23l-3.4-2m-2.7-1.6-3.4-2V6.5L12 1M6 19.4c2.5 1.2 3.5.2 3.5-1.1V8m8.4 2.3c0-3.2-6-3-6-.3s6.1.9 6.1 4-6.4 3-6.4-.2" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>Node.js</li>
-            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C11.4 4.1 6.2 6.2 6.2 12c0 4.7 2.3 7.5 5.2 9.3l-.2 2h1.6l-.2-2C15.4 19.5 18 16.6 18 12 18 6.7 13.3 4 12 .5Z"/><path d="m12 7 .5 14h-1Z" fill="var(--paper)"/></svg>MongoDB</li>
+            <li><button type="button" data-step="0" aria-controls="walkthrough"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="12" rx="11" ry="4.3"/><ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(-60 12 12)"/></g><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>React</button></li>
+            <li><button type="button" data-step="1" aria-controls="walkthrough"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 1 9.5 5.5v11L12 23l-3.4-2m-2.7-1.6-3.4-2V6.5L12 1M6 19.4c2.5 1.2 3.5.2 3.5-1.1V8m8.4 2.3c0-3.2-6-3-6-.3s6.1.9 6.1 4-6.4 3-6.4-.2" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>Node.js</button></li>
+            <li><button type="button" data-step="2" aria-controls="walkthrough"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C11.4 4.1 6.2 6.2 6.2 12c0 4.7 2.3 7.5 5.2 9.3l-.2 2h1.6l-.2-2C15.4 19.5 18 16.6 18 12 18 6.7 13.3 4 12 .5Z"/><path d="m12 7 .5 14h-1Z" fill="var(--paper)"/></svg>MongoDB</button></li>
           </ul>
+          <section class="example-only" id="walkthrough" aria-labelledby="example-heading">
+            <div aria-live="polite" aria-atomic="true">
+              <p class="role mono" id="example-step"></p>
+              <h2 id="example-heading"></h2>
+              <p id="explain"></p>
+            </div>
+            <div class="source">
+              <div class="file">
+                <span id="filename"></span>
+                <a id="source-link" target="_blank" rel="noopener noreferrer">View on GitHub<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+              </div>
+              <pre id="excerpts"></pre>
+            </div>
+            <div class="step-actions">
+              <button id="simulate" class="primary">
+                <svg width="17" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+                  <path class="bookmark" d="M4 2h10v14l-5-3.5L4 16Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"/>
+                  <path class="stop" d="M3.5 2H8v14H3.5zm6.5 0h4.5v14H10z"/>
+                </svg>
+                <span>Simulate save</span>
+              </button>
+              <button id="next-step"><span>Next step</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+            </div>
+          </section>
         </section>
         <nav aria-label="Work">
-          <button class="primary" id="projects" aria-haspopup="dialog">View projects<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-          <a class="github" href="https://github.com/bhupendra700" target="_blank" rel="noopener noreferrer">
+          <button class="primary" id="show-code" aria-controls="walkthrough">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Show me the code
+          </button>
+          <button id="projects" aria-haspopup="dialog">View projects<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          <a class="github" href="https://github.com/bhupendra700" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub profile">
             <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.2c-3.25.7-3.93-1.39-3.93-1.39-.52-1.36-1.3-1.71-1.3-1.71-1.06-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.79 2.72 1.27 3.39.97.1-.75.4-1.27.74-1.56-2.59-.3-5.32-1.3-5.32-5.75 0-1.27.46-2.31 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.32 3.2 1.19a11.27 11.27 0 0 1 5.83 0c2.22-1.51 3.2-1.19 3.2-1.19.64 1.6.24 2.78.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.46-2.74 5.45-5.35 5.74.43.36.8 1.07.8 2.16v3.3c0 .31.21.67.8.55A11.6 11.6 0 0 0 12 .7Z"/></svg>
-            GitHub<svg class="icon" aria-hidden="true"><use href="#external"/></svg>
           </a>
         </nav>
       </div>
@@ -57,9 +88,15 @@
         <div class="shadow"></div>
         <img class="poster" src="POSTER" alt="A polished, ribbed metal trefoil knot">
         <canvas id="knot" tabindex="0" role="img" aria-label="Three-dimensional trefoil. Drag or use the arrow keys to rotate. Press Home to reset."></canvas>
-        <figcaption class="mono"><span>Fig. 01 &nbsp;/&nbsp; Trefoil</span><span class="cross" aria-hidden="true"></span></figcaption>
+        <figcaption class="mono">
+          <span class="fig-label">Fig. 01 &nbsp;/&nbsp; Trefoil</span>
+          <span class="example-only">Pixora &nbsp;/&nbsp; Image save</span>
+          <span class="cross" aria-hidden="true"></span>
+        </figcaption>
+        <div class="example-only meter" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="motion" hidden>
-          <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-4-4 4 4-4 4M7 8l-4 4 4 4"/></svg>Drag to rotate</span>
+          <span class="drag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-4-4 4 4-4 4M7 8l-4 4 4 4"/></svg>Drag to rotate</span>
+          <span class="example-only" id="hint">Tap a loop to explore</span>
           <button id="pause" aria-label="Pause rotation" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="stop" d="M6.5 5h4v14h-4zm7 0h4v14h-4z"/><path class="play" d="M7 4v16l13-8Z"/></svg></button>
         </div>
       </figure>
@@ -69,7 +106,7 @@
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>
         Mumbai, India <span>·</span> <time id="clock"></time>
       </div>
-      <button id="share-button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#share-icon"/></svg>Share profile</button>
+      <button id="share-button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#share-icon"/></svg><span>Share profile</span></button>
     </footer>
   </main>
   <dialog id="work" aria-labelledby="work-title">

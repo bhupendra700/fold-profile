@@ -1,4 +1,4 @@
-import { Mesh, OrthographicCamera, Scene, WebGLRenderer } from 'three';
+import { Mesh, OrthographicCamera, Raycaster, Scene, WebGLRenderer } from 'three';
 import { brushedSteel, metalKnot } from './trefoil.js';
 
 export function startStudio(canvas, pause, poster) {
@@ -16,6 +16,8 @@ export function startStudio(canvas, pause, poster) {
   let playing = !motion.matches;
   let visible = true, dragging = false, frame = 0, last = 0, phase = 0;
   let anchorX, anchorY, angleX = 0, angleY = 0;
+  const pickRay = new Raycaster();
+  let startX, startY, moved;
   const canRun = () => playing && !dragging && !document.hidden && visible && !gl.isContextLost();
 
   function draw() {
@@ -46,7 +48,9 @@ export function startStudio(canvas, pause, poster) {
     const width = canvas.clientWidth, height = canvas.clientHeight;
     if (!width || !height) return;
     // Leave the caption and controls clear, including in narrow portrait layouts.
-    const units = Math.min(width, height * .91, (height - 94) * 1.1) / 8.8;
+    const compact = width < canvas.parentElement.clientWidth * .75;
+    const units = (compact ? Math.min(width, height) * 1.04 :
+      Math.min(width, height * .91, (height - 94) * 1.1)) / 8.8;
     camera.left = -width / (2 * units);
     camera.right = -camera.left;
     camera.top = height / (2 * units);
@@ -66,16 +70,32 @@ export function startStudio(canvas, pause, poster) {
     if (dragging || !e.isPrimary || e.button !== 0) return;
     canvas.setPointerCapture(e.pointerId);
     dragging = true;
+    moved = false;
+    startX = e.clientX; startY = e.clientY;
     anchorX = e.clientX; anchorY = e.clientY;
     sync();
   });
   canvas.addEventListener('pointermove', e => {
     if (!dragging || !canvas.hasPointerCapture(e.pointerId)) return;
+    if (!moved && Math.hypot(e.clientX - startX, e.clientY - startY) < 5) return;
+    moved = true;
     const factor = Math.PI * 1.32 / Math.min(canvas.clientWidth, canvas.clientHeight);
     angleY += (e.clientX - anchorX) * factor;
     angleX += (e.clientY - anchorY) * factor;
     anchorX = e.clientX; anchorY = e.clientY;
     draw();
+  });
+  canvas.addEventListener('pointerup', e => {
+    if (!dragging || moved || !e.isPrimary || knot.material.uniforms.selected.value < 0) return;
+    const rect = canvas.getBoundingClientRect();
+    pickRay.setFromCamera({
+      x: 2 * (e.clientX - rect.left) / rect.width - 1,
+      y: 1 - 2 * (e.clientY - rect.top) / rect.height
+    }, camera);
+    const [hit] = pickRay.intersectObject(knot, false);
+    if (!hit) return;
+    const arc = knot.geometry.attributes.arc.getX(hit.face.a);
+    canvas.dispatchEvent(new CustomEvent('pickstep', { detail: Math.floor(arc * 3) }));
   });
   canvas.addEventListener('lostpointercapture', () => { dragging = false; sync(); });
   canvas.addEventListener('keydown', e => {
@@ -105,4 +125,10 @@ export function startStudio(canvas, pause, poster) {
     sync();
   }
   reveal();
+  return {
+    highlight(index) {
+      knot.material.uniforms.selected.value = index;
+      if (!gl.isContextLost()) draw();
+    }
+  };
 }
